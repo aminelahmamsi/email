@@ -13,10 +13,10 @@
             pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
 
             <div class="alert alert-danger" *ngIf="semail.touched && !semail.valid">
-            <div *ngIf="semail.errors && semail.errors['required']">
+            <div *ngIf="sto.errors && sto.errors['required']">
                 A destination email is required.
             </div>
-            <div *ngIf="semail.errors && semail.errors['pattern']">
+            <div *ngIf="sto.errors && sto.errors['pattern']">
                 The email does not match the required pattern.
             </div>
         </div>
@@ -33,10 +33,10 @@
             pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
         
             <div class="alert alert-danger" *ngIf="semail.touched && !semail.valid">
-            <div *ngIf="semail.errors && semail.errors['required']">
+            <div *ngIf="sfrom.errors && sfrom.errors['required']">
                 A source email is required.
             </div>
-            <div *ngIf="semail.errors && semail.errors['pattern']">
+            <div *ngIf="sfrom.errors && sfrom.errors['pattern']">
                 The email does not match the required pattern.
             </div>
         </div>
@@ -55,10 +55,10 @@
 
 
         <div class="alert alert-danger" *ngIf="semail.touched && !semail.valid">
-            <div *ngIf="semail.errors && semail.errors['required']">
+            <div *ngIf="ssubject.errors && ssubject.errors['required']">
                 Subject is required.
             </div>
-            <div *ngIf="semail.errors && semail.errors['pattern']">
+            <div *ngIf="ssubject.errors && ssubject.errors['pattern']">
                 The subject does not match the required pattern.
             </div>
         </div>
