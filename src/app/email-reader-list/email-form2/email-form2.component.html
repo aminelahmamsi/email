@@ -1,0 +1,42 @@
+<div class="container">
+    <h2>Email Form with service</h2>
+
+    <form #emailForm="ngForm" (ngSubmit)="sendForm()">
+        
+        <div class="form-group">
+            <label for="from">From:</label>
+            <input id="from" class="form-control" type="email" required [(ngModel)]="email.from" name="from" #fromField="ngModel" appHighlight pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
+            <div *ngIf="fromField.invalid && (fromField.dirty || fromField.touched)" class="alert-danger">
+                <div *ngIf="fromField.errors?.['required']">The sender is required.</div>
+                <div *ngIf="fromField.errors?.['pattern']">The email format is invalid.</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="to">To:</label>
+            <input id="to" class="form-control" type="email" required [(ngModel)]="email.to" name="to" #toField="ngModel" appHighlight pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
+            <div *ngIf="toField.invalid && (toField.dirty || toField.touched)" class="alert-danger">
+                <div *ngIf="toField.errors?.['required']">The sender is required.</div>
+                <div *ngIf="toField.errors?.['pattern']">The email format is invalid.</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="subject">Subject:</label>
+            <input id="subject" class="form-control" type="text" required [(ngModel)]="email.subject" name="subject" #subjectField="ngModel" appHighlight minlength="10" maxlength="50">
+            <div *ngIf="subjectField.invalid && (subjectField.dirty || subjectField.touched)" class="alert-danger">
+                <div *ngIf="subjectField.errors?.['required']">The subject is required.</div>
+                <div *ngIf="subjectField.errors?.['minlength']">The subject must contain at least 10 characters.</div>
+                <div *ngIf="subjectField.errors?.['maxlength']">The subject must contain at most 50 characters.</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="body">Body:</label>
+            <textarea id="body" class="form-control" [(ngModel)]="email.body" name="body" #bodyField="ngModel" appHighlight></textarea>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" [disabled]="emailForm.invalid" class="btn btn-primary">Send</button>
+            <button type="button" (click)="clear()" class="btn btn-secondary">Reset</button>
+             <button type="button" (click)="goBack()" class="btn btn-secondary">Back</button>
+        </div>
+    </form>
+</div>

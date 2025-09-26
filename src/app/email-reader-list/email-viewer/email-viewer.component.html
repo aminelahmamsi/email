@@ -1,0 +1,20 @@
+<div *ngIf="email; else notFound" class="email-card">
+  <h2 class="email-title">📧 Email n°{{ email.id }}</h2>
+  
+  <div class="email-detail">
+    <p><strong>From:</strong> <span>{{ email.from }}</span></p>
+    <p><strong>To:</strong> <span>{{ email.to }}</span></p>
+    <p><strong>Subject:</strong> <span>{{ email.subject }}</span></p>
+    <p><strong>Body:</strong><span>{{ email.body }}</span></p>
+  </div>
+</div>
+
+<div class="btn-container">
+  <button type="button" (click)="goBack()" class="btn-back">⬅ Back</button>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <p>⚠️ Email not found.</p>
+  </div>
+</ng-template>

@@ -1,0 +1,116 @@
+<div class="container">
+    <h2>Email Form with service</h2>
+
+    <form #emailForm="ngForm" (ngSubmit)="sendForm()">
+        
+        <div class="form-group">
+            <label for="from">From:</label>
+            <input id="from" class="form-control" type="email" required [(ngModel)]="email.from" name="from" #fromField="ngModel" appHighlight pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
+            <div *ngIf="fromField.invalid && (fromField.dirty || fromField.touched)" class="alert-danger">
+                <div *ngIf="fromField.errors?.['required']">The sender is required.</div>
+                <div *ngIf="fromField.errors?.['pattern']">The email format is invalid.</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="to">To:</label>
+            <input id="to" class="form-control" type="email" required [(ngModel)]="email.to" name="to" #toField="ngModel" appHighlight pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
+            <div *ngIf="toField.invalid && (toField.dirty || toField.touched)" class="alert-danger">
+                <div *ngIf="toField.errors?.['required']">The sender is required.</div>
+                <div *ngIf="toField.errors?.['pattern']">The email format is invalid.</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="subject">Subject:</label>
+            <input id="subject" class="form-control" type="text" required [(ngModel)]="email.subject" name="subject" #subjectField="ngModel" appHighlight minlength="10" maxlength="50">
+            <div *ngIf="subjectField.invalid && (subjectField.dirty || subjectField.touched)" class="alert-danger">
+                <div *ngIf="subjectField.errors?.['required']">The subject is required.</div>
+                <div *ngIf="subjectField.errors?.['minlength']">The subject must contain at least 10 characters.</div>
+                <div *ngIf="subjectField.errors?.['maxlength']">The subject must contain at most 50 characters.</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="body">Body:</label>
+            <textarea id="body" class="form-control" [(ngModel)]="email.body" name="body" #bodyField="ngModel" appHighlight></textarea>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" [disabled]="emailForm.invalid" class="btn btn-primary">Send</button>
+            <button type="button" (click)="clear()" class="btn btn-secondary">Reset</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <div class="sent-emails-section">
+        <h3>Sent Emails</h3>
+        
+        <div *ngIf="sentEmails.length === 0; else emailTable" class="empty-list-message">
+            The list of emails is empty.
+        </div>
+
+        <ng-template #emailTable>
+            <table class="email-table">
+                <thead>
+                    <tr>
+                        <th>from</th>
+                        <th>To</th>
+                        <th>Subject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let sentEmail of sentEmails">
+                        <td>{{ sentEmail.from }}</td>
+                        <td>{{ sentEmail.to }}</td>
+                        <td>{{ sentEmail.subject }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </ng-template>
+    </div>
+
+    <hr>
+    <br>
+
+    <h3>Only with body: <input type="checkbox" [(ngModel)]="withbody"></h3>
+
+    <table class="email-table">
+        <thead>
+            <tr>
+                <th scope="col">From</th>
+                <th scope="col">To</th>
+                <th scope="col">Subject</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let mail of sentEmails | withbodyFilter:withbody">
+                <td>{{mail.from}}</td>
+                <td>{{mail.to}}</td>
+                <td>{{mail.subject}} </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+    <br>
+
+    <h3>Serch by text: <input type="text" class="searchtext" [(ngModel)]="term"></h3>
+    <table class="email-table">
+        <thead>
+            <tr>
+                <th scope="col">From</th>
+                <th scope="col">To</th>
+                <th scope="col">Subject</th>
+            
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let mail of sentEmails | bytext:term">
+                <td>{{mail.from}}</td>
+                <td>{{mail.to}}</td>
+                <td>{{mail.subject}} </td>
+            </tr>
+        </tbody>
+    </table>
+    
+
+</div>

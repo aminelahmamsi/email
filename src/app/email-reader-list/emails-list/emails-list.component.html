@@ -1,0 +1,42 @@
+<div class="email-container">
+  <h3 class="mb-4">List of emails</h3>
+
+  <div class="actions-toolbar">
+    <button (click)="goToNewMail()" class="btn btn-primary">
+      <i class="fas fa-plus me-2"></i>New mail
+    </button>
+
+    <div class="filters">
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="form-control search-input" placeholder="Search..." [(ngModel)]="term" />
+      </div>
+      <div class="form-check ms-3">
+        <input class="form-check-input" type="checkbox" id="withBodyCheck" [(ngModel)]="withbody">
+        <label class="form-check-label" for="withBodyCheck">
+          Only with body
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="(sentEmails | withbodyFilter:withbody | bytext:term).length === 0" class="empty-state">
+    <p>No mail to show.</p>
+  </div>
+
+  <ul class="list-group email-list mt-4">
+    <li *ngFor="let email of sentEmails | withbodyFilter:withbody | bytext:term" class="list-group-item email-item">
+      <div class="email-info">
+        
+        <div class="email-details">
+          From : <strong>{{ email.from }}</strong> | To : <strong>{{ email.to }}</strong>
+          <hr />
+          Subject : <strong>{{ email.subject }}</strong>
+        </div>
+      </div>
+      <button (click)="deleteemail(email.id)" class="btn btn-outline-info btn-sm me-2">Delete</button>
+      <button (click)="readEmail(email.id)" class="btn btn-outline-info btn-sm me-2">View</button>
+    </li>
+  </ul>
+
+</div>

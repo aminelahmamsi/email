@@ -1,0 +1,127 @@
+
+.container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-family: sans-serif;
+}
+
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+
+.form-control.ng-touched.ng-invalid {
+    border: 10px solid yellow; 
+    background-color: #ffdddd; 
+}
+
+
+.form-control.ng-dirty.ng-valid {
+    border: 10px solid green; 
+}
+
+
+.alert-danger {
+    color: #D8000C;
+    background-color: #FFD2D2;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    border-radius: 4px;
+}
+
+
+.button-group {
+    text-align: right;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+.btn-primary:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+
+.preview {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+}
+.preview-content {
+    min-height: 100px;
+    white-space: pre-wrap; 
+}
+
+.sent-emails-section {
+    margin-top: 2rem;
+}
+
+.empty-list-message {
+    padding: 1rem;
+    background-color: #f0f0f0;
+    text-align: center;
+    border-radius: 5px;
+    color: #555;
+}
+
+.email-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.email-table th, .email-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.email-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+.searchtext {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
